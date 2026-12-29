@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>隐私政策 · Seven Translate</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzZXZlbi1pbmsiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMjkzYzU5Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAxODI5Ij48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNjQiIGZpbGw9InVybCgjc2V2ZW4taW5rKSI+PC9jaXJjbGU+PHBhdGggZD0iTTQ0IDE5IEw0OCAyNCBNMzIgNTUgQzQ1IDgwIDY4IDg2IDk2IDg0IiBzdHJva2U9IiM2NWYyZDAiIHN0cm9rZS13aWR0aD0iOS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48cGF0aCBkPSJNMTggNDAgQzI0IDI4IDQyIDMwIDYwIDM1IEw2NSAzMSBRNzIgMzMgNzUgNDAgQzU4IDU0IDQ2IDgwIDI4IDk0IFEyMSA5NCAxOCA4NyBDMzQgNzQgNDQgNTcgNTYgNDQgQzQxIDQxIDMwIDQwIDI2IDQ4UTIwIDQ3IDE4IDQwWiIgZmlsbD0id2hpdGUiPjwvcGF0aD48cGF0aCBkPSJNNTkgOTkgTDgyIDUyIEwxMDMgOTgiIHN0cm9rZT0iIzY1ZjJkMCIgc3Ryb2tlLXdpZHRoPSIxMC44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48L3N2Zz4K" />
+    <style>
+      body {
+        margin: 0;
+        font:
+          16px/1.9 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        color: #162338;
+      }
+      main {
+        width: min(86%, 740px);
+        margin: 60px auto 90px;
+      }
+      h1,
+      h2 {
+        line-height: 1.4;
+        letter-spacing: -0.4px;
+      }
+      h1 {
+        font-size: 29px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 30px 0 8px;
+      }
+      p {
+        margin: 8px 0;
+        color: #40516a;
+      }
+      strong {
+        color: #101829;
+      }
+      small {
+        color: #586a81;
+      }
+      hr {
+        border: 0;
+        border-bottom: 1px solid #e0e6ef;
+        margin: 28px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong>Seven Translate</strong>
+      <h1>隐私政策</h1>
+      <small>版本 0.3.8 · 2026 年 12 月 29 日</small>
+      <p>
+        Seven Translate
+        用于在浏览器中阅读外语网页。你选择模型服务商，扩展在浏览器中提取文本，并将完成该次阅读任务所需的内容发给你指定的接口。Seven
+        Translate 开发者不运营中转服务器，不接收你的网页内容、密钥或对话。
+      </p>
+      <hr />
+      <h2>访问哪些网页</h2>
+      <p>
+        Seven Translate 会在普通 HTTP 和 HTTPS
+        网页的主框架加载脚本，用于显示悬浮菜单、响应划词和识别已启用自动翻译的网站。显示图标和展开菜单均不会向模型发送内容。点击翻译、解释、总结或发送问题时，扩展会提取相应内容并按需请求模型。你可以为指定网站开启自动翻译。再次访问该网站时，扩展会自动读取和翻译内容，包括登录后可见的文本。请在使用前确认有权将这些内容交给你选择的服务商。
+      </p>
+      <h2>按优先级切换模型</h2>
+      <p>
+        Seven Translate
+        按列表顺序使用已启用且有可用凭据的连接。服务返回余额耗尽、计费到期或用量上限错误时，当前请求会转交下一条可用连接，其服务商可能不同，并可能收取费用。此规则适用于手动和自动翻译、选词、摘要及带历史记录的问答。每条连接使用独立的密钥。可在「AI
+        服务」中调整顺序或停用连接。
+      </p>
+      <h2>哪些内容会发给模型服务商</h2>
+      <ul>
+        <li>连接测试会发送模型名、配置的 API 密钥和一条固定的测试消息。</li>
+        <li>
+          双语翻译会发送待译段落。开启上下文后，还会附上页面标题、章节标题、邻近文字或相关引用帖。
+        </li>
+        <li>点击划词解释或使用右键菜单会发送所选文字。开启上下文后，可能附带选词附近的原文。</li>
+        <li>
+          总结、背景知识和问答会发送页面标题、提取的正文前 24,000
+          个字符、当前问题及最近最多六条对话消息。
+        </li>
+        <li>
+          阅读请求还会附上目标语言、翻译要求和与本次内容匹配的术语。密钥通过请求头交给配置的接口进行身份验证。
+        </li>
+      </ul>
+      <p>
+        远程接口使用 HTTPS。本机的 localhost 和 127.0.0.1 支持
+        HTTP。使用第三方模型时，服务商可接收请求内容、网络地址等信息，其数据处理、保留期限和收费规则取决于你与该服务商的约定。自定义服务可能继续转发数据，请确认其可信度。
+      </p>
+      <h2>本机存储和保留时间</h2>
+      <p>
+        每条连接的名称、模型、接口地址、顺序、启用及计费暂停状态，以及阅读偏好、悬浮图标位置、术语和自动翻译网站列表保存在当前
+        Chrome
+        配置文件中。密钥默认保存在浏览器会话存储中。若勾选「在这台设备上记住密钥」，密钥将保存在扩展本地存储中，未额外加密。请妥善保护设备和浏览器配置文件。
+      </p>
+      <p>
+        译文缓存默认开启。Seven Translate 在当前 Chrome 配置文件的 IndexedDB
+        中保存译文、段落指纹和过期时间，最多 2,000
+        段。指纹由网站来源、连接信息、模型、翻译指令、上下文和原文计算得出。译文可能包含私密内容，未额外加密。无痕窗口跳过缓存。每段译文有效期
+        7 天，过期记录在扩展后台启动或写入缓存时清理。
+      </p>
+      <p>
+        在「设置 →
+        数据与隐私」中可随时清空缓存，关闭缓存时会同时清空已有记录。恢复原文、刷新或关闭页面会移除网页内的译文。网页脚本可能读取插入页面的译文。对话保存在当前侧栏中，可手动清空，切换页面或关闭侧栏后清除。
+      </p>
+      <h2>你可以怎样管理数据</h2>
+      <p>
+        在「设置」中可编辑术语、移除自动翻译网站、关闭上下文、划词解释和网页悬浮按钮。移除连接会清除对应密钥和本机翻译缓存。全部断开或移除最后一条连接还会清除自动翻译网站列表。在
+        Chrome
+        的扩展详情中可管理网站权限。卸载扩展可清除扩展本地存储，已发送给服务商的数据须按其流程申请处理。
+      </p>
+      <h2>使用范围和联系方式</h2>
+      <p>
+        Seven Translate 不出售用户数据，不使用广告、行为分析或跨站追踪。扩展对用户数据的使用遵循
+        Chrome 网上应用店用户数据政策及其有限使用要求。隐私问题、反馈或删除请求，请通过 Seven
+        Translate 的 Chrome 网上应用店详情页所列开发者支持渠道联系发布者。
+      </p>
+    </main>
+  </body>
+</html>
