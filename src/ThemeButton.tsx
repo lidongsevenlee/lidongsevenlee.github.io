@@ -7,6 +7,13 @@ const iconSize = 24;
 const sunriseDelay = 0.2;
 const seaVisible = 0.44;
 
+type Motion = "sunrise" | "sunset";
+
+function openingMotion() {
+  const { opening } = document.documentElement.dataset;
+  return opening === "sunrise" || opening === "sunset" ? opening : null;
+}
+
 function applyTheme(dark: boolean) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
 }
@@ -28,8 +35,10 @@ function CelestialIcon({ moon }: { moon: boolean }) {
 }
 
 export function ThemeButton({ labels }: { labels: { light: string; dark: string } }) {
-  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
-  const [transition, setTransition] = useState<"sunrise" | "sunset" | null>(null);
+  const [transition, setTransition] = useState<Motion | null>(openingMotion);
+  const [dark, setDark] = useState(() =>
+    transition ? transition === "sunset" : document.documentElement.dataset.theme === "dark"
+  );
   const forward = useRef(true);
   const scene = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -39,12 +48,10 @@ export function ThemeButton({ labels }: { labels: { light: string; dark: string 
     setDark(!dark);
     const motion = dark ? "sunrise" : "sunset";
     setTransition(matchMedia("(prefers-reduced-motion: reduce)").matches ? null : transition ?? motion);
-    try {
-      localStorage.setItem("theme", dark ? "light" : "dark");
-    } catch { /* The theme still works when storage is unavailable. */ }
   }
 
   useLayoutEffect(() => {
+    delete document.documentElement.dataset.opening;
     if (transition === null) applyTheme(dark);
     else forward.current = (transition === "sunset") === dark;
   }, [dark, transition]);

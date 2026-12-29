@@ -8,12 +8,17 @@
     <link rel="icon" href="/sun.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      try {
-        if (localStorage.getItem("theme") === "dark") {
-          document.documentElement.dataset.theme = "dark";
-        }
-      } catch {}
+      {
+        const hour = new Date().getHours();
+        const night = hour < 6 || hour >= 18;
+        const root = document.documentElement;
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const startDark = reduced ? night : !night;
+        root.dataset.theme = startDark ? "dark" : "light";
+        if (!reduced) root.dataset.opening = night ? "sunset" : "sunrise";
+      }
     </script>
+    <link rel="stylesheet" href="/src/portfolio.css" />
     <script type="module" src="/src/main.tsx"></script>
   </head>
   <body>
