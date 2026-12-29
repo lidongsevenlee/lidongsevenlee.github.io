@@ -1,0 +1,90 @@
+.theme-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.theme-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-scene svg {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.theme-scene .sun {
+  clip-path: inset(0 0 max(0%, 100% - var(--waterline)) 0);
+  mask-image: linear-gradient(#000 calc(var(--waterline) - 15%), transparent var(--waterline));
+}
+
+.page:has(.theme-scene) :is(.nav-item, .icon-button, .text-link, .out, .down, .project-arrow) {
+  transition-property: transform;
+}
+
+.page:has(.theme-scene) {
+  /* Center the gradient on the orbit progress and taper it at both ends. */
+  --overlap: calc(4 * var(--night) * (1 - var(--night)));
+  --fade-start: calc(var(--night-weight) - 24% * var(--overlap));
+  --fade-end: calc(var(--night-weight) + 24% * var(--overlap));
+  --light-mix: min(1, var(--night) * 2);
+  --dark-mix: max(0, var(--night) * 2 - 1);
+  --edge: calc(.65 * var(--overlap));
+}
+
+.page:has(.theme-scene) .studio img {
+  opacity: 1;
+  mask-image: linear-gradient(225deg,
+    rgb(0 0 0 / var(--light-mix)) var(--fade-start),
+    rgb(0 0 0 / var(--dark-mix)) var(--fade-end));
+}
+
+.page:has(.theme-scene) .studio img:first-child {
+  mask-image: linear-gradient(225deg,
+    rgb(0 0 0 / calc(1 - var(--light-mix))) var(--fade-start),
+    rgb(0 0 0 / calc(1 - var(--dark-mix))) var(--fade-end));
+}
+
+.page:has(.theme-scene) :is(h1, .work-heading h2, .caption h3, .caption p, .summary, .brand, .nav-item, .links .text-link, .language) {
+  --ink-pair: var(--day-color, var(--day-ink)), var(--night-color, var(--night-ink));
+  background-image: linear-gradient(225deg,
+    color-mix(in srgb, var(--ink-pair) calc(100% * var(--light-mix))) var(--fade-start),
+    color-mix(in srgb, var(--ink-pair) calc(100% * var(--dark-mix))) var(--fade-end));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 .6px .8px rgb(6 14 34 / var(--edge)));
+}
+
+.page:has(.theme-scene) .summary {
+  --day-color: color-mix(in srgb, var(--day-text), var(--day-ink) var(--sea));
+  --night-color: color-mix(in srgb, var(--night-text), var(--night-ink) var(--sea));
+}
+
+.page:has(.theme-scene) .caption p {
+  --day-color: color-mix(in srgb, var(--day-muted), var(--day-ink) var(--sea));
+  --night-color: color-mix(in srgb, var(--night-muted), var(--night-ink) var(--sea));
+}
+
+.page:has(.theme-scene) :is(.platform, h2 sup) {
+  color: color-mix(in srgb, var(--muted), var(--ink) var(--sea));
+  -webkit-text-fill-color: currentColor;
+}
+
+:is(.theme-toggle, .theme-scene) svg {
+  --dock: 1;
+  pointer-events: none;
+  --sunlight: color-mix(in srgb, #fff9d9, #ff994d var(--night-weight));
+  color: color-mix(in srgb, var(--orange) calc(var(--dock) * 100%), var(--sunlight));
+}
+
+:is(.theme-toggle, .theme-scene) circle { r: calc(9px - 3.5px * var(--dock)); }
+:is(.theme-toggle, .theme-scene) circle + path { opacity: var(--dock); }
+.icon-button.theme-toggle[data-motion] { background: transparent; }
+.theme-toggle .moon { opacity: var(--moon-opacity, 1); }

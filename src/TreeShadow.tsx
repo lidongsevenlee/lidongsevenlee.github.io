@@ -137,11 +137,11 @@ export default function TreeShadow() {
     let W = 0, H = 0;
     let branches: BranchData[] = [];
 
-    function resize() {
+    const resize = () => {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
       branches = buildBranches(W, H);
-    }
+    };
     resize();
     window.addEventListener("resize", resize);
 

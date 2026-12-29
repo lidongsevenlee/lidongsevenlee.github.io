@@ -1,24 +1,18 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>lidongsevenlee — Frontend Developer</title>
-    <meta name="description" content="李东的个人主页：Frontend Developer，专注于 UI 系统、交互设计与创意前端实现。" />
-    <link rel="icon" href="/src/favicon.svg" type="image/svg+xml" />
-    <!-- preconnect speeds up Google Fonts — avoids blocking @import -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" /></noscript>
-    <!-- inline theme init: set data-theme before paint to avoid flash -->
+    <title>Seven · 作品集</title>
+    <meta name="description" content="Seven 的作品集，收录桌宠 Cat Cursor、Mac 灵动岛 Seven Island、算法地图 Algorithm Roadmap 和双语阅读助手 Seven Translate。" />
+    <link rel="icon" href="/sun.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      (function(){
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </head>

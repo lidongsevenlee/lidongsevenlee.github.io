@@ -1,0 +1,85 @@
+export const contact = {
+  email: "sevenmicelid@gmail.com",
+};
+
+export const projects = [
+  {
+    slug: "cat-cursor",
+    name: "Cat Cursor",
+    platform: "macOS",
+    zh: "用自家猫咪的照片，做一只会追光标的桌宠。",
+    en: "A little cat that chases your cursor. Use a photo to make it look like your own.",
+  },
+  {
+    slug: "seven-island",
+    name: "Seven Island",
+    platform: "macOS",
+    zh: "在 Mac 刘海里切歌、查剪贴板、记待办。",
+    en: "Control music, browse clipboard history and manage tasks from your Mac’s notch.",
+  },
+  {
+    slug: "algo-roadmap",
+    name: "Algorithm Roadmap",
+    platform: "Web",
+    zh: "跟着地图学算法，看清知识点之间的联系。",
+    en: "A visual map of algorithms that connects concepts into a step-by-step learning path.",
+  },
+  {
+    slug: "seven-translate",
+    name: "Seven Translate",
+    platform: "Chrome",
+    zh: "双语对照读网页，划词查义，随时问 AI。",
+    en: "Read translations alongside the original, look up words and ask AI about the page.",
+  },
+];
+
+export type Language = "zh" | "en";
+
+export const copy = {
+  zh: {
+    title: "Seven · 作品集",
+    home: "回到首页",
+    nav: "主导航",
+    work: "作品",
+    about: "关于我",
+    aboutTitle: "关于 Seven",
+    declaration: "叫我执笔者",
+    motto: "墨水丹心",
+    explore: "查看作品",
+    language: "Switch to English",
+    dark: "切换到深色模式",
+    light: "切换到浅色模式",
+    intro: "晚风知我意，许我少年时",
+    email: "联系我",
+    selected: "精选作品",
+    view: "作品展示方式",
+    grid: "网格视图",
+    list: "列表视图",
+    newTab: "在新标签页打开",
+    top: "回到顶部",
+    close: "关闭",
+  },
+  en: {
+    title: "Seven · Portfolio",
+    home: "Home",
+    nav: "Main navigation",
+    work: "Work",
+    about: "About",
+    aboutTitle: "About Seven",
+    declaration: "I am a Coder.",
+    motto: "What I write becomes law.",
+    explore: "View work",
+    language: "切换到中文",
+    dark: "Switch to dark mode",
+    light: "Switch to light mode",
+    intro: "The evening wind knows my heart\nand lends me back my youth.",
+    email: "Email me",
+    selected: "Selected work",
+    view: "Project layout",
+    grid: "Grid view",
+    list: "List view",
+    newTab: "Opens in a new tab",
+    top: "Back to top",
+    close: "Close",
+  },
+};

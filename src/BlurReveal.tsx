@@ -8,7 +8,7 @@ interface BlurRevealProps {
   yOffset?: number;
   className?: string;
   once?: boolean;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
 }
 
 export default function BlurReveal({
